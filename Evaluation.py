@@ -93,25 +93,6 @@ class Evaluation:
 
         plt.subplots_adjust(hspace=1)
         plt.show()
-
-    @staticmethod
-    def find_negative_prices(data):
-        negative_mask = np.any(data < 0, axis=1)
-        negative_indices = np.where(negative_mask)[0]
-        
-        return negative_indices.tolist()
-    
-    @staticmethod
-    def find_extreme_high_prices(data, factor=3):
-        deseq_data = np.concatenate([data[0], data[1:, -1]])
-        mean = np.mean(deseq_data)
-        std = np.std(deseq_data)
-        threshold = mean + factor * std
-
-        high_mask = np.any(data > threshold, axis=1)
-        high_indices = np.where(high_mask)[0]
-
-        return high_indices.tolist(), threshold
     
     @staticmethod
     def smape(y_true, y_pred):
